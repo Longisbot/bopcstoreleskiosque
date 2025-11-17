@@ -1,0 +1,126 @@
+{{ define "main" }}
+{{/* LẤY ẢNH NỀN TỪ TRANG BLOG SECTION (Vì đó là nơi lưu ảnh nền vân mờ) */}}
+{{ $bg_image_url := (.Site.GetPage "section" "blog").Params.background_image | relURL }}
+
+{{/* BỌC TOÀN BỘ NỘI DUNG TRANG SẢN PHẨM TRONG LỚP WRAPPER NÀY */}}
+<div class="blog-full-page-wrapper" style="background-image: url('{{ $bg_image_url }}');">
+<div class="container product-page-container">
+    
+    <div class="product-detail-grid">
+
+        <div class="product-image-grid">
+            {{ range .Params.images }}
+                <div class="product-image-item">
+                    <img src="{{ . | relURL }}" alt="{{ $.Title }} image">
+                </div>
+            {{ end }}
+        </div>
+
+        <div class="product-info">
+            <h1 class="product-detail-title">{{ .Title }}</h1>
+
+            {{ with .Params.price }}
+            <p class="product-detail-price">${{ . }} USD</p>
+            {{ end }}
+
+            {{/* --- SIZE --- */}}
+            {{ if .Params.size }}
+            <div class="size-selector">
+                <p class="size-label-title">Size:</p>
+                <div class="size-options" id="size-options-wrapper">
+                    {{ range .Params.size }}
+                        <div class="size-box" data-size="{{ . }}">{{ . }}</div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            {{/* --- COLOR --- */}}
+            {{ with .Params.colors }}
+            <div class="color-selector">
+                <p class="color-label-title">Color:</p>
+                <div class="color-options" id="color-options-wrapper">
+                    {{ range . }}
+                        <div class="color-swatch" data-color-name="{{ .name }}" style="background-color: {{ .hex }};" title="{{ .name }}"></div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            {{/* --- GIỚI TÍNH --- */}}
+            {{ if .Params.gender }}
+            <div class="size-selector">
+                <p class="size-label-title">Gender:</p>
+                <div class="size-options" id="gender-options-wrapper">
+                    {{ range .Params.gender }}
+                        <div class="gender-box" data-gender="{{ . }}">{{ . }}</div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            {{/* --- CÁC THÔNG TIN CHI TIẾT SẢN PHẨM --- */}}
+            {{ with .Params.include }}
+            <p class="product-detail-include"><strong>Include:</strong> {{ . }}</p>
+            {{ end }}
+
+            {{/* === THÊM CÁC TRƯỜNG MỚI CỦA KẸO DỪA === */}}
+            {{/* (Tôi tái sử dụng class 'product-detail-include' để bạn không cần viết CSS mới) */}}
+            {{ with .Params.weight }}
+            <p class="product-detail-include"><strong>Weight:</strong> {{ . }}</p>
+            {{ end }}
+
+            {{ with .Params.quantity }}
+            <p class="product-detail-include"><strong>Quantity:</strong> {{ . }}</p>
+            {{ end }}
+
+            {{ with .Params.ingredients }}
+            <p class="product-detail-include"><strong>Ingredients:</strong> {{ . }}</p>
+            {{ end }}
+            {{/* === KẾT THÚC === */}}
+
+
+            <div class="product-button-group">
+                <button
+                    id="add-to-cart-btn"
+                    class="snipcart-add-item product-detail-button"
+                    data-item-id="{{ .File.UniqueID }}"
+                    data-item-price="{{ .Params.price }}"
+                    data-item-url="{{ .Permalink }}"
+                    data-item-name="{{ .Title }}"
+                    {{ with .Params.featured_image }} data-item-image="{{ . | relURL }}" {{ end }}
+                    {{ if .Params.size }}
+                    data-item-custom1-name="Size"
+                    data-item-custom1-value=""
+                    {{ end }}
+                    {{ with .Params.colors }}
+                    data-item-custom2-name="Color"
+                    data-item-custom2-value=""
+                    {{ end }}
+                    {{ if .Params.gender }}
+                    data-item-custom3-name="Giới tính"
+                    data-item-custom3-value=""
+                    {{ end }}
+                >
+                    Add to Cart
+                </button>
+            </div>
+            
+            <div class="product-description">
+            <h3>Description</h3>
+            {{/* Hiển thị mô tả ngắn từ Front Matter */}}
+            <p>{{ .Params.description | markdownify }}</p>
+
+            {{/* Kiểm tra xem trường 'blog_link' có tồn tại trong Front Matter không.
+                                            Nếu có, hiển thị nút bấm.
+                                        */}}
+            {{ with .Params.blog_link }}
+            <a href="{{ . | relURL }}" class="button is-danger read-more-button" style="margin-top: 15px;"> Blog
+            </a>
+            {{ end }}
+            </div>
+
+        </div>
+    </div>
+</div>
+{{ end }}

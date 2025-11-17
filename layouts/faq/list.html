@@ -1,0 +1,53 @@
+{{ define "main" }}
+
+{{/* --- HỘP CHỨA NỀN MỚI (Copy từ trang products) --- */}}
+{{/* Nó sẽ đọc 'background_image:' từ _index.md của bạn */}}
+<div class="list-page-background"> 
+
+    {{/* Lấy ảnh nền bạn đã chọn */}}
+    {{ $bg_image := .Params.background_image }}
+
+    {{/* Thêm lớp phủ (overlay) - Nó sẽ tự động dùng CSS cũ */}}
+    <div class="background-overlay" style="background-image: url('{{ $bg_image | relURL }}');"></div>
+
+    {{/* --- TOÀN BỘ NỘI DUNG FAQ CỦA BẠN NẰM Ở ĐÂY --- */}}
+    <div class="container product-page-container faq-page"> 
+        
+        <div class="faq-header">
+            <h1 class="page-title">{{ .Title }}</h1>
+            <p class="page-content">Find answers to common questions about our products, shipping, and policies.</p>
+        </div>
+    
+        {{/* Bắt đầu Bố cục Accordion */}}
+        <div class="faq-accordion">
+            
+            {{/* Lặp qua 10 câu hỏi của bạn */}}
+            {{ range .Params.faq_items }}
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="faq-question-text">{{ .question }}</span>
+                    <span class="faq-icon"></span> 
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        {{ .answer | markdownify }}
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+
+        </div> {{/* Kết thúc .faq-accordion */}}
+    
+    </div> {{/* Kết thúc .container */}}
+    
+</div> {{/* Kết thúc .list-page-background */}}
+{{/* --- KẾT THÚC NỘI DUNG --- */}}
+</div> 
+{{/* --- KẾT THÚC BANNER --- */}}
+
+
+<section class="section blog-list-section"> 
+    <div class="container">
+    </div>
+</section>
+{{ end }}

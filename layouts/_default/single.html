@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="section">
+    <div class="container">
+        
+        <div class="columns is-vcentered is-variable is-8">
+            
+            <div class="column is-one-third single-blog-image-container">
+                {{ with .Params.image }}
+                <figure class="image">
+                    <img src="{{ . | relURL }}" alt="{{ $.Title }}" class="single-blog-image">
+                </figure>
+                {{ end }}
+            </div>
+
+            <div class="column single-blog-content">
+                <h1 class="title is-2">{{ .Title }}</h1>
+                <div class="content">
+                    {{ .Content }}
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+{{ end }}

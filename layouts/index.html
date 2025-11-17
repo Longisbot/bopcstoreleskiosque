@@ -1,0 +1,40 @@
+{{ define "main" }}
+
+<section class="hero-section" style="background-image: url('{{ .Params.hero.image }}');">
+    <div class="hero-content">
+        <h1>{{ .Params.hero.caption | safeHTML }}</h1>
+    </div>
+
+</section>
+
+<section class="intro-section">
+    <div class="container">
+        {{ .Content }}
+	<div class="button-container">
+            <a href="/products/" class="shop-now-button">
+                SHOP NOW
+            </a>
+        </div>
+    </div>
+</section>
+
+{{ if .Params.brand_ticker }}
+<section class="brand-ticker-section">
+    <div class="ticker-wrap">
+        <div class="ticker-move ticker-move-brands">
+            {{ range .Params.brand_ticker }}
+            <div class="ticker-item brand-item">
+                <img src="{{ . | relURL }}" alt="Brand Image">
+            </div>
+            {{ end }}
+            {{ range .Params.brand_ticker }}
+            <div class="ticker-item brand-item">
+                <img src="{{ . | relURL }}" alt="Brand Image">
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+
+{{ end }}

@@ -1,0 +1,64 @@
+{{ define "main" }}
+
+{{/* --- HỘP CHỨA NỀN (Giữ nguyên) --- */}}
+<div class="list-page-background">
+
+    {{ $bg_image := .Params.background_image }}
+    <div class="background-overlay" style="background-image: url('{{ $bg_image | relURL }}');"></div>
+
+    <div class="container product-page-container">
+        
+        <h1 class="page-title">{{ .Title }}</h1>
+        <div class="page-content">
+            {{ .Content }}
+        </div>
+
+        {{/* --- LOGIC TÌM SẢN PHẨM (CÁCH MỚI: BẰNG TAY) --- */}}
+        {{ $pages := "" }}
+
+        {{ if .Params.featured_products }}
+            {{/* 1. NẾU LÀ TRANG "ALL PRODUCTS" (có danh sách 'featured_products') */}}
+            
+            {{ $featured_list := slice }} {{/* Tạo một danh sách rỗng */}}
+            
+            {{ range .Params.featured_products }}
+                {{ $product_page := site.GetPage . }} {{/* Lấy trang từ đường dẫn */}}
+                {{ if $product_page }}
+                    {{ $featured_list = $featured_list | append $product_page }} {{/* Thêm trang đó vào danh sách */}}
+                {{ end }}
+            {{ end }}
+            
+            {{ $pages = $featured_list }} {{/* Đặt $pages bằng danh sách mới */}}
+
+        {{ else }}
+            {{/* 2. NẾU LÀ TRANG DANH MỤC CON (Ethnic, Việt Phục...) */}}
+            {{ $pages = .Pages }} {{/* (Cách cũ, tự động tìm con) */}}
+        {{ end }}
+        {{/* --- KẾT THÚC LOGIC --- */}}
+
+
+        <div class="product-grid">
+            {{ range $pages }}
+                <div class="product-card">
+                    <a href="{{ .Permalink }}" class="product-card-link">
+                        {{ with .Params.featured_image }}
+                            <img src="{{ . | relURL }}" alt="{{ $.Title }}" class="product-card-image">
+                        {{ else }}
+                            <img src="https://placehold.co/400x300?text=No+Image" alt="Ảnh giữ chỗ" class="product-card-image">
+                        {{ end }}
+                        
+                        <div class="product-card-info">
+                            <h2 class="product-card-title">{{ .Title }}</h2>
+                            {{ with .Params.price }}
+                                <p class="product-card-price">${{ . }} USD</p>
+                            {{ end }}
+                        </div>
+                    </a>
+                </div>
+            {{ end }}
+        </div>
+        
+    </div> 
+    
+</div> 
+{{ end }}

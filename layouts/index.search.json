@@ -1,0 +1,12 @@
+{{- $searchData := slice -}}
+    
+{{- $productSections := (.Site.GetPage "products").Sections -}}
+    
+{{/* Lặp qua từng danh mục */}}
+{{- range $productSections -}}
+    {{- range .Sections -}}
+        {{- $searchData = $searchData | append (dict "title" .Title "url" .RelPermalink "category" .Parent.Title) -}}
+    {{- end -}}
+{{- end -}}
+
+{{- $searchData | jsonify -}}

@@ -1,0 +1,96 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="/products">All Products</a></li>
+                    <li><a href="/ethnic-costume">Ethnic Costume</a></li>
+                    <li><a href="/viet-phuc">Viet Phuc</a></li>
+                    <li><a href="/accessories">Accessories</a></li>
+                    <li><a href="/specialties">Specialities</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Info</h3>
+                <ul>
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Team</h3>
+                <p>
+                    Bo Pc Team<br>
+                    VNU-HCMUS<br>
+                    Email: thekiosque@gmail.com <br>
+                    Contact : 0353696074 
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Stay Connected</h3>
+                <p>Sign up for our newsletter for updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {{ now.Format "2006" }} {{ .Site.Title }}. All Rights Reserved.</p>
+        </div>
+    </div>
+<script>
+    // Lắng nghe sự kiện khi Snipcart đã tải và sẵn sàng
+    document.addEventListener('snipcart.ready', function() {
+        const header = document.querySelector('.site-header');
+        
+        if (!header) {
+            console.error('Lỗi JS: Không tìm thấy phần tử header .site-header.');
+            return;
+        }
+
+        // --- KHI GIỎ HÀNG MỞ ---
+        Snipcart.events.on('cart.opened', () => {
+            // Thêm class để kích hoạt hiệu ứng ẩn header
+            header.classList.add('header-hidden-on-cart');
+        });
+
+        // --- KHI GIỎ HÀNG ĐÓNG ---
+        Snipcart.events.on('cart.closed', () => {
+            // Loại bỏ class để header hiển thị lại
+            header.classList.remove('header-hidden-on-cart');
+        });
+    });
+    
+</script>
+<!-- === NÚT CHAT ZALO / FACEBOOK (Dùng <img>) === -->
+<div class="chat-widget-container">
+    
+    <!-- Nút Zalo -->
+    <a href="https://zalo.me/0353696074" class="chat-widget-button" target="_blank" rel="noopener noreferrer">
+        
+        <!-- THAY ICON Ở ĐÂY -->
+        <img src="/images/zalo-icon.png" alt="Zalo" class="chat-widget-icon">
+        
+        <div class="chat-widget-text">
+            <strong>Zalo Support</strong>
+            <span>(8h30-21h)</span>
+        </div>
+    </a>
+    
+    <!-- Nút Facebook -->
+    <a href="https://m.me/duclong131007" class="chat-widget-button" target="_blank" rel="noopener noreferrer">
+        
+        <!-- THAY ICON Ở ĐÂY -->
+        <img src="/images/mess-icon.png" alt="Facebook" class="chat-widget-icon">
+        
+        <div class="chat-widget-text">
+            <strong>Messenger Support</strong>
+            <span>(8h30-21h)</span>
+        </div>
+    </a>
+
+</div>
+<!-- === KẾT THÚC NÚT CHAT === -->
+</footer>

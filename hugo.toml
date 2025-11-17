@@ -1,0 +1,102 @@
+baseURL = "https://github.com/Longisbot/bopcstoreleskiosque.git"
+languageCode = "en-us"
+title = "The Kiosque By Team Bo Pc"
+
+
+# Set default currency. Options: "USD", "VND", etc.
+[params]
+  currency = "USD"
+  logo = "/images/logo.jpg"
+  favicon = "/favicon.ico"
+
+# config.toml
+
+# Main navigation menu
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 10
+[[menu.main]]
+  name = "Products"
+  url = "/products/"
+  weight = 20
+  identifier = "products" # Mã định danh để liên kết sub-menu
+[[menu.main]]
+  name = "FAQ"
+  url = "/faq/"
+  weight = 30
+[[menu.main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 40
+
+# --- PRODUCTS SUB-MENU (5 mục mới) ---
+[[menu.main]]
+  name = "All Products" 
+  url = "/products/"
+  weight = 1
+  parent = "products" 
+[[menu.main]]
+  name = "Ethnic Costume" # Đồ truyền thống dân tộc
+  url = "/products/ethnic-costume/"
+  weight = 2
+  parent = "products"
+[[menu.main]]
+  name = "Viet Phuc" # Đồ truyền thống quốc gia
+  url = "/products/viet-phuc/"
+  weight = 3
+  parent = "products"
+[[menu.main]]
+  name = "Accessories" # Phụ kiện văn hoá
+  url = "/products/accessories/"
+  weight = 4
+  parent = "products"
+[[menu.main]]
+  name = "Specialties" # Quà lưu niệm địa phương
+  url = "/products/specialties/"
+  weight = 5
+  parent = "products"
+# --- END SUB-MENU ---
+
+[[menu.main]]
+  name = "FAQ"
+  url = "/faq/"
+  weight = 30
+[[menu.main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 40
+# Product Categories (used for the navigation dropdown)
+[[menu.products]]
+  name = "All Products"
+  url = "/products/"
+  weight = 1
+[[menu.products]]
+  name = "Local Brand 1"
+  url = "/products/local-brand-1/"
+  weight = 10
+[[menu.products]]
+  name = "Local Brand 2"
+  url = "/products/local-brand-2/"
+  weight = 20
+[taxonomies]
+  category = "categories" # Có thể đã có, cứ giữ nguyên
+
+[cascade]
+[[cascade.products]]
+    weight = 100
+    path = "/products/accessories/"
+[[cascade.products]]
+    weight = 50
+    path = "/products/fashion/"
+  
+  # 1. Thêm "search" vào trang chủ
+[outputs]
+  home = ["HTML", "search"]
+
+# 2. Định nghĩa "search" là gì
+[outputFormats]
+  [outputFormats.search]
+    mediaType = "application/json"
+    baseName = "search"
+    isPlainText = true
